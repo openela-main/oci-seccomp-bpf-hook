@@ -13,7 +13,7 @@ ExclusiveArch:  x86_64 %{power64} aarch64 s390x armv7hl
 Name: oci-seccomp-bpf-hook
 Version: 1.3.0
 License: Apache-2.0 and BSD-2-Clause and BSD-3-Clause and ISC and MIT
-Release: 1%{?dist}
+Release: 2%{?dist}
 ExclusiveArch: %{golang_arches_future}
 Summary: OCI Hook to generate seccomp json files based on EBF syscalls used by container
 URL: https://github.com/containers/oci-seccomp-bpf-hook
@@ -133,6 +133,11 @@ export GOPATH=%{buildroot}/%{gopath}:$(pwd)/vendor:%{gopath}
 %{_datadir}/%{name}/test
 
 %changelog
+* Mon Nov 23 2026 Jindrich Novy <jnovy@redhat.com> - 1.3.0-2
+- rebuild for following CVEs:
+  CVE-2026-56853 CVE-2026-78667 CVE-2026-97031 CVE-2026-94440
+- Resolves: RHEL-278944 RHEL-285414 RHEL-286252 RHEL-290175
+
 * Mon Jul 20 2026 Jindrich Novy <jnovy@redhat.com> - 1.3.0-1
 - update to https://github.com/containers/oci-seccomp-bpf-hook/releases/tag/v1.3.0
 - Resolves: RHEL-187314 RHEL-212438
